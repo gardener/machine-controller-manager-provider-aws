@@ -63,4 +63,30 @@ const (
 	// Unsupported is returned when the specified request is unsupported. For example, you might be trying to launch an instance in an
 	// Availability Zone that currently has constraints on that instance type. The returned message provides details of the unsupported request.
 	Unsupported = "Unsupported"
+
+	// AuthFailure is returned when the provided credentials could not be validated.
+	AuthFailure = "AuthFailure"
+
+	// InvalidClientTokenId is returned when the X.509 certificate or credentials provided do not exist in the CSPs records.
+	InvalidClientTokenId = "InvalidClientTokenId"
+
+	// UnauthorizedOperation is returned when the caller is not authorized to perform the specified operation.
+	// Check your IAM policies, and ensure that you are using the correct credentials
+	UnauthorizedOperation = "UnauthorizedOperation"
+
+	// InsufficientCapacityOnHost is returned if there is not enough capacity on the Dedicated Host to launch or start the instance.
+	InsufficientCapacityOnHost = "InsufficientCapacityOnHost"
+
+	// InsufficientHostCapacity is returned if there is not enough capacity to fulfill your Dedicated Host request.
+	// Reduce the number of Dedicated Hosts in your request, or wait for additional capacity to become available.
+	InsufficientHostCapacity = "InsufficientHostCapacity"
+
+	// InvalidAMIIDNotFound is retirned if the specified AMI doesn't exist.
+	// Check the AMI ID, and ensure that you specify the AWS Region in which the AMI is located, if it's not in the default Region.
+	// This error might also occur if you specified an incorrect kernel ID when launching an instance.
+	// This error might also occur if the AMI doesn't meet your Allowed AMIs criteria. To use this AMI, you must change the Allowed AMIs criteria.
+	InvalidAMIIDNotFound = "InvalidAMIID.NotFound"
+
+	// Blocked is returned if Your account is currently blocked
+	Blocked = "Blocked"
 )

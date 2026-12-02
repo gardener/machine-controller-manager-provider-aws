@@ -304,7 +304,7 @@ func terminateInstance(ctx context.Context, req *driver.DeleteMachineRequest, sv
 		// if error code is NotFound, then assume VM is terminated.
 		// In case of eventual consistency, the VM might be present and still we get a NotFound error.
 		// Such cases will be handled by the orphan collection logic.
-		errcode := awserror.GetMCMErrorCodeForTerminateInstances(err)
+		errcode := awserror.GetMCMErrorCode(err)
 		if errcode == codes.NotFound {
 			klog.V(2).Infof("No backing VM for %s machine found while trying to terminate instance. Orphan collection will remove the VM if it is due to eventual consistency", req.Machine.Name)
 			return nil
