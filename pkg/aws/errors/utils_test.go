@@ -17,8 +17,9 @@ type input struct {
 	expectedCode codes.Code
 }
 
-func TestGetMCMErrorCodeForCreateMachine(t *testing.T) {
+func TestGetMCMErrorCode(t *testing.T) {
 	table := []input{
+		// ResourceExhausted
 		{inputError: &smithy.GenericAPIError{Code: "InsufficientCapacity"}, expectedCode: codes.ResourceExhausted},
 		{inputError: &smithy.GenericAPIError{Code: "InsufficientAddressCapacity"}, expectedCode: codes.ResourceExhausted},
 		{inputError: &smithy.GenericAPIError{Code: "InsufficientInstanceCapacity"}, expectedCode: codes.ResourceExhausted},
@@ -29,24 +30,24 @@ func TestGetMCMErrorCodeForCreateMachine(t *testing.T) {
 		{inputError: &smithy.GenericAPIError{Code: "VolumeLimitExceeded"}, expectedCode: codes.ResourceExhausted},
 		{inputError: &smithy.GenericAPIError{Code: "MaxIOPSLimitExceeded"}, expectedCode: codes.ResourceExhausted},
 		{inputError: &smithy.GenericAPIError{Code: "RouteLimitExceeded"}, expectedCode: codes.ResourceExhausted},
+		{inputError: &smithy.GenericAPIError{Code: "InsufficientCapacityOnHost"}, expectedCode: codes.ResourceExhausted},
+		{inputError: &smithy.GenericAPIError{Code: "InsufficientHostCapacity"}, expectedCode: codes.ResourceExhausted},
 		{inputError: &smithy.GenericAPIError{Code: "Unsupported"}, expectedCode: codes.ResourceExhausted},
-
-		{inputError: &smithy.GenericAPIError{Code: "unknown error"}, expectedCode: codes.Internal},
-		{inputError: &smithy.GenericAPIError{Code: "SomeOtherError"}, expectedCode: codes.Internal},
-	}
-	g := NewWithT(t)
-	for _, entry := range table {
-		g.Expect(GetMCMErrorCodeForCreateMachine(entry.inputError)).To(Equal(entry.expectedCode))
-	}
-}
-
-func TestGetMCMErrorCodeForTerminateInstances(t *testing.T) {
-	table := []input{
+		// NotFound
 		{inputError: &smithy.GenericAPIError{Code: "InvalidInstanceID.NotFound"}, expectedCode: codes.NotFound},
+		{inputError: &smithy.GenericAPIError{Code: "InvalidAMIID.NotFound"}, expectedCode: codes.NotFound},
+		// Unauthenticated
+		{inputError: &smithy.GenericAPIError{Code: "AuthFailure"}, expectedCode: codes.Unauthenticated},
+		{inputError: &smithy.GenericAPIError{Code: "InvalidClientTokenId"}, expectedCode: codes.Unauthenticated},
+		// PermissionDenied
+		{inputError: &smithy.GenericAPIError{Code: "UnauthorizedOperation"}, expectedCode: codes.PermissionDenied},
+		{inputError: &smithy.GenericAPIError{Code: "Blocked"}, expectedCode: codes.PermissionDenied},
+		// Internal (fallback)
+		{inputError: &smithy.GenericAPIError{Code: "SomeOtherError"}, expectedCode: codes.Internal},
 		{inputError: &smithy.GenericAPIError{Code: "unknown error"}, expectedCode: codes.Internal},
 	}
 	g := NewWithT(t)
 	for _, entry := range table {
-		g.Expect(GetMCMErrorCodeForTerminateInstances(entry.inputError)).To(Equal(entry.expectedCode))
+		g.Expect(GetMCMErrorCode(entry.inputError)).To(Equal(entry.expectedCode))
 	}
 }

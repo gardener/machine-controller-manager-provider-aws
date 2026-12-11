@@ -11,8 +11,9 @@ import (
 	"github.com/gardener/machine-controller-manager/pkg/util/provider/machinecodes/codes"
 )
 
-// GetMCMErrorCodeForCreateMachine takes the error returned from the EC2API during the CreateMachine call and returns the corresponding MCM error code.
-func GetMCMErrorCodeForCreateMachine(err error) codes.Code {
+// GetMCMErrorCode takes an error code returned by EC2API calls and returns it's corresponding MCM error code
+// AWS error codes taken from https://docs.aws.amazon.com/ec2/latest/devguide/errors-overview.html. Error codes in this function needs to be relooked every time the AWS SDK is bumped
+func GetMCMErrorCode(err error) codes.Code {
 	var awsErr smithy.APIError
 	if errors.As(err, &awsErr) {
 		switch awsErr.ErrorCode() {
@@ -26,20 +27,19 @@ func GetMCMErrorCodeForCreateMachine(err error) codes.Code {
 			VolumeLimitExceeded,
 			MaxIOPSLimitExceeded,
 			RouteLimitExceeded,
+			InsufficientCapacityOnHost,
+			InsufficientHostCapacity,
 			Unsupported:
 			return codes.ResourceExhausted
-		}
-	}
-	return codes.Internal
-}
-
-// GetMCMErrorCodeForTerminateInstances takes the error returned from the EC2API during the terminateInstance call and returns the corresponding MCM error code.
-func GetMCMErrorCodeForTerminateInstances(err error) codes.Code {
-	var awsErr smithy.APIError
-	if errors.As(err, &awsErr) {
-		switch awsErr.ErrorCode() {
-		case string(InstanceIDNotFound):
+		case string(InstanceIDNotFound),
+			InvalidAMIIDNotFound:
 			return codes.NotFound
+		case AuthFailure,
+			InvalidClientTokenId:
+			return codes.Unauthenticated
+		case UnauthorizedOperation,
+			Blocked:
+			return codes.PermissionDenied
 		}
 	}
 	return codes.Internal
