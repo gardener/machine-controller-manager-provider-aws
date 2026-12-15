@@ -91,7 +91,7 @@ func (d *Driver) CreateMachine(ctx context.Context, req *driver.CreateMachineReq
 
 	client, err := d.createClient(ctx, secret, providerSpec.Region)
 	if err != nil {
-		return nil, status.Error(awserror.GetMCMErrorCodeForCreateMachine(err), err.Error())
+		return nil, status.Error(awserror.GetMCMErrorCode(err), err.Error())
 	}
 
 	if userData, exists = secret.Data["userData"]; !exists {
@@ -108,7 +108,7 @@ func (d *Driver) CreateMachine(ctx context.Context, req *driver.CreateMachineReq
 	}
 	output, err := client.DescribeImages(ctx, describeImagesRequest)
 	if err != nil {
-		return nil, status.Error(awserror.GetMCMErrorCodeForCreateMachine(err), err.Error())
+		return nil, status.Error(awserror.GetMCMErrorCode(err), err.Error())
 	} else if len(output.Images) < 1 {
 		return nil, status.Error(codes.NotFound, fmt.Sprintf("Image %s not found", imageID))
 	}
@@ -271,7 +271,7 @@ func (d *Driver) CreateMachine(ctx context.Context, req *driver.CreateMachineReq
 
 	runResult, err := client.RunInstances(ctx, inputConfig)
 	if err != nil {
-		return nil, status.Error(awserror.GetMCMErrorCodeForCreateMachine(err), err.Error())
+		return nil, status.Error(awserror.GetMCMErrorCode(err), err.Error())
 	}
 
 	var instanceID, providerID, nodeName string
