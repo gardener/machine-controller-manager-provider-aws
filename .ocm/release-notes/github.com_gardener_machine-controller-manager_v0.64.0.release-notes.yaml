@@ -2,17 +2,6 @@ ocm:
   component_name: github.com/gardener/machine-controller-manager
   component_version: v0.64.0
 release_notes:
-- audience: operator
-  author:
-    hostname: github.com
-    type: githubUser
-    username: r4mek
-  category: other
-  contents: Fixed the scenario where a machine to be preserved can for brief moment
-    not have PreserveExpiryTime set.
-  mimetype: text/markdown
-  reference: '[#1147](https://github.com/gardener/machine-controller-manager/pull/1147)'
-  type: standard
 - audience: developer
   author:
     hostname: github.com
@@ -122,17 +111,6 @@ release_notes:
     stack.
   mimetype: text/markdown
   reference: '[#1130](https://github.com/gardener/machine-controller-manager/pull/1130)'
-  type: standard
-- audience: operator
-  author:
-    hostname: github.com
-    type: githubUser
-    username: r4mek
-  category: other
-  contents: For machines with stale node objects, as part of machine creation we now
-    also set the deletion-timestamp on the machine.
-  mimetype: text/markdown
-  reference: '[#1147](https://github.com/gardener/machine-controller-manager/pull/1147)'
   type: standard
 - audience: developer
   author:
