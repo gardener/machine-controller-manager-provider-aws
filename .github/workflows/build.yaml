@@ -61,7 +61,7 @@ jobs:
     steps:
       - uses: actions/setup-go@v5
         with:
-          go-version: '1.26'
+          go-version: '1.27'
       - uses: gardener/cc-utils/.github/actions/trusted-checkout@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
       - name: run-check
         run: |
@@ -98,7 +98,7 @@ jobs:
       - uses: gardener/cc-utils/.github/actions/trusted-checkout@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
       - uses: ./.github/actions/setup-go
         with:
-          go-version: '1.26'
+          go-version: '1.27'
       - name: run-tests
         run: |
           set -euo pipefail
